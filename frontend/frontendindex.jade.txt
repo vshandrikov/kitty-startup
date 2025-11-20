@@ -1,0 +1,24 @@
+doctype html
+html
+  head
+    title Kitty App
+    style.
+      body { font-family: Arial, sans-serif; margin: 40px; }
+      .cat { font-size: 48px; text-align: center; }
+  body
+    h1 Welcome to Kitty App!
+    .cat 🐱
+    button(onclick="getCat()") Get Cat Data
+    div#result
+    
+    script.
+      async function getCat() {
+        try {
+          const response = await fetch('/cat_get');
+          const data = await response.json();
+          document.getElementById('result').innerHTML = 
+            `<p>Message: ${data.message}</p><p>Data: ${data.data}</p>`;
+        } catch (error) {
+          console.error('Error:', error);
+        }
+      }
